@@ -4,10 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://du6em7giuroqn" path="res://Scenes/Player.tscn" id="2_pyk7t"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_pyk7t"]
-vertices = PackedVector2Array(830, 600, 1126.9297, 616.9922, 25.90625, 616, 770, 600, 480, 400, 480, 120, 770, 320, 420, 400, 21.078125, 20, 420, 120, 1123.0625, 20.992188, 830, 320)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 3), PackedInt32Array(4, 3, 2, 7), PackedInt32Array(7, 2, 8, 9), PackedInt32Array(9, 8, 10, 5), PackedInt32Array(6, 5, 10, 11), PackedInt32Array(11, 10, 1, 0)])
+vertices = PackedVector2Array(516.0781, 436.07813, 733.9219, 580.5625, 61.703125, 579.96094, 383.92188, 436.07813, 733.9219, 283.92188, 516.0781, 83.921875, 57.453125, 56.117188, 383.92188, 83.921875, 1087.2109, 57.03125, 866.0781, 283.92188, 1090.6094, 580.8672, 866.0781, 580.6719)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 1, 0, 5), PackedInt32Array(3, 2, 6, 7), PackedInt32Array(7, 6, 8, 5), PackedInt32Array(4, 5, 8, 9), PackedInt32Array(9, 8, 10, 11)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(11, 10, 1133, 11, 1137, 627, 16, 626)])
 parsed_geometry_type = 1
+agent_radius = 46.08
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0g2wx"]
 size = Vector2(40, 260)
