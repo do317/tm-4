@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bhfakyntpx4gu"]
+
+[ext_resource type="Script" uid="uid://i7kptmqvh4oq" path="res://Scripts/Enemy.cs" id="1_m1htj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fco5r"]
+size = Vector2(28, 28)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=543199083]
+motion_mode = 1
+script = ExtResource("1_m1htj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1246862993]
+shape = SubResource("RectangleShape2D_fco5r")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=988416000]
+color = Color(1, 0.20392157, 0.18039216, 1)
+polygon = PackedVector2Array(-14, -14, -14, 14, 14, 14, 14, -14)
+uv = PackedVector2Array(-222, -46, -127, -47, -124, 30, -233, 31)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=551733549]

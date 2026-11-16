@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://du6em7giuroqn"]
+
+[ext_resource type="Script" uid="uid://c6afav4xdx7ug" path="res://Scripts/Player.cs" id="1_rpqav"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qbkls"]
+size = Vector2(28, 28)
+
+[node name="Player" type="CharacterBody2D" unique_id=1327792504]
+motion_mode = 1
+script = ExtResource("1_rpqav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=466279838]
+shape = SubResource("RectangleShape2D_qbkls")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=2053933267]
+color = Color(0, 0.5885258, 0.9122208, 1)
+polygon = PackedVector2Array(-14, -14, -14, 14, 14, 14, 14, -14)
+uv = PackedVector2Array(-222, -46, -127, -47, -124, 30, -233, 31)

@@ -21,7 +21,7 @@ public partial class Inventory : Node
 		inventory["Health Potion"] = 5;
 		inventory["Mana Potion"] = 3;
 		inventory["Ammo Pack"] = 20;
-		if(inventory.TryGetValue("Health Potion", out int amount)) { GD.Print("Atrasts: ", amount)}
+		if(inventory.TryGetValue("Health Potion", out int amount)) { GD.Print("Atrasts: ", amount);}
 
  		GD.Print("Health Potion: ", GetAmount("Health Potion"));
  		GD.Print("Shield: ", GetAmount("Shield"));

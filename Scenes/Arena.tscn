@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b5c0ysdsii0o2"]
+
+[ext_resource type="PackedScene" uid="uid://bhfakyntpx4gu" path="res://Scenes/Enemy.tscn" id="1_0g2wx"]
+[ext_resource type="PackedScene" uid="uid://du6em7giuroqn" path="res://Scenes/Player.tscn" id="2_pyk7t"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_pyk7t"]
+vertices = PackedVector2Array(830, 600, 1126.9297, 616.9922, 25.90625, 616, 770, 600, 480, 400, 480, 120, 770, 320, 420, 400, 21.078125, 20, 420, 120, 1123.0625, 20.992188, 830, 320)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 3), PackedInt32Array(4, 3, 2, 7), PackedInt32Array(7, 2, 8, 9), PackedInt32Array(9, 8, 10, 5), PackedInt32Array(6, 5, 10, 11), PackedInt32Array(11, 10, 1, 0)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(11, 10, 1133, 11, 1137, 627, 16, 626)])
+parsed_geometry_type = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0g2wx"]
+size = Vector2(40, 260)
+
+[node name="Arena" type="Node2D" unique_id=302170409]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=111803543]
+navigation_polygon = SubResource("NavigationPolygon_pyk7t")
+
+[node name="Wall1" type="StaticBody2D" parent="NavigationRegion2D" unique_id=18074952]
+position = Vector2(450, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall1" unique_id=777187885]
+shape = SubResource("RectangleShape2D_0g2wx")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Wall1" unique_id=1022417667]
+color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Wall2" type="StaticBody2D" parent="NavigationRegion2D" unique_id=826920576]
+position = Vector2(800, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall2" unique_id=378137013]
+shape = SubResource("RectangleShape2D_0g2wx")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Wall2" unique_id=564831429]
+color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Enemy" parent="." unique_id=543199083 instance=ExtResource("1_0g2wx")]
+position = Vector2(700, 360)
+
+[node name="Player" parent="." unique_id=1327792504 instance=ExtResource("2_pyk7t")]
+position = Vector2(200, 360)
