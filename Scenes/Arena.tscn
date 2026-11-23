@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5c0ysdsii0o2"]
 
-[ext_resource type="PackedScene" uid="uid://bhfakyntpx4gu" path="res://Scenes/Enemy.tscn" id="1_0g2wx"]
 [ext_resource type="PackedScene" uid="uid://du6em7giuroqn" path="res://Scenes/Player.tscn" id="2_pyk7t"]
+[ext_resource type="Script" uid="uid://d036px1dvgeuu" path="res://Scripts/WaveManager.cs" id="3_pyk7t"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_pyk7t"]
 vertices = PackedVector2Array(516.0781, 436.07813, 733.9219, 580.5625, 61.703125, 579.96094, 383.92188, 436.07813, 733.9219, 283.92188, 516.0781, 83.921875, 57.453125, 56.117188, 383.92188, 83.921875, 1087.2109, 57.03125, 866.0781, 283.92188, 1090.6094, 580.8672, 866.0781, 580.6719)
@@ -38,8 +38,22 @@ shape = SubResource("RectangleShape2D_0g2wx")
 color = Color(0.8217887, 0.82178867, 0.82178867, 1)
 polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
-[node name="Enemy" parent="." unique_id=543199083 instance=ExtResource("1_0g2wx")]
-position = Vector2(700, 360)
-
 [node name="Player" parent="." unique_id=1327792504 instance=ExtResource("2_pyk7t")]
 position = Vector2(200, 360)
+
+[node name="WaveManager" type="Node" parent="." unique_id=955610722]
+script = ExtResource("3_pyk7t")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1644528867]
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=481835044]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 56.0
+offset_bottom = 35.0
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=860851666]
+offset_left = 320.0
+offset_top = 80.0
+offset_right = 360.0
+offset_bottom = 103.0

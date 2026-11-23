@@ -10,6 +10,7 @@ public partial class Bullet : Area2D
     private float lifetime = 0.0f;
 
     public bool IsActive { get; private set; } = false;
+	public Node2D source;
     public bool UsePool { get; set; } = false;
 
     public override void _Ready()
@@ -31,12 +32,13 @@ public partial class Bullet : Area2D
         }
     }
 
-    public void Fire(Vector2 startPos, Vector2 moveDir, bool fromPool)
+    public void Fire(Vector2 startPos, Vector2 moveDir, bool fromPool, Node2D source)
     {
         GlobalPosition = startPos;
         direction = moveDir.Normalized();
         Rotation = direction.Angle();
         lifetime = MaxLifetime;
+		this.source= source;
         UsePool = fromPool;
         SetActiveState(true);
     }
@@ -56,12 +58,12 @@ public partial class Bullet : Area2D
 
     private void OnBodyEntered(Node2D body)
     {
-        if (!IsActive || body is Player) return;
+        if (!IsActive || body == source) return;
 
-        if (body is Enemy enemy)
-        {
+		if(body is Player plr)
+			plr.TakeDamage(Damage);
+        else if (body is Enemy enemy)
             enemy.TakeDamage(Damage);
-        }
 
         if (UsePool) Deactivate();
         else QueueFree();

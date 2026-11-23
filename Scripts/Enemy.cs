@@ -7,76 +7,175 @@ public partial class Enemy : CharacterBody2D
 	[Export] public float Speed = 140.0f; 
 	protected NavigationAgent2D navAgent;
 	[Export] public bool UsePathfinding = true;
-	 protected Node2D player;
-    protected EnemyState state = EnemyState.Patrol;
+	[Export] public float DetectRange { get; set; } = 360.0f;
+	[Export] public float AttackRange { get; set; } = 48.0f;
+	[Export] public int AttackDamage { get; set; } = 10;
+	[Export] public float AttackInterval { get; set; } = 0.9f;
+	[Export] public int ScoreValue { get; set; } = 100;
+	[Export] public Color BodyColor { get; set; } = new Color(0.9f, 0.25f, 0.25f);
+	 protected Player player;
+    protected EnemyState CurrentState = EnemyState.Patrol;
+	protected string EnemyName;
+	protected double attackCooldown = 0;
+    private Vector2 patrolOrigin;
+    private int patrolDirection = 1;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		GD.Print("Sākuma stāvoklis: ", state);
-		player = GetParent()?.GetNodeOrNull<Node2D>("Player");
+        EnsureComponents();
+        patrolOrigin = GlobalPosition;
+		// GD.Print("Sākuma stāvoklis: ", CurrentState);
+		player = GetParent()?.GetNodeOrNull<Player>("Player");
 		navAgent = GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D");
 	}
 
-	public bool IsAlive => state != EnemyState.Dead;
-	public void TakeDamage(int amount)
-	{
-		if (!IsAlive || amount <= 0) return;
-		Hp -= amount;
-		if (Hp <= 0)
-		{
-			Hp = 0;
-			ChangeState(EnemyState.Dead);
-			Velocity = Vector2.Zero;
-			Modulate = new Color(0.5f, 0.5f, 0.5f, 0.6f);
-		}
-	}
+	public bool IsAlive => CurrentState != EnemyState.Dead;
+    public void Setup(Player targetPlayer, Vector2 spawnPos)
+    {
+        player = targetPlayer;
+        GlobalPosition = spawnPos;
+        patrolOrigin = spawnPos;
+    }
 
-	protected void ChangeState(EnemyState newState)
-	{if (state == EnemyState.Dead || state == newState) return;
-		GD.Print("Stāvokļa maiņa: ", state, " -> ", newState);
-		state = newState;
-	}
+	
+    private void EnsureComponents()
+    {
+        if (GetNodeOrNull<CollisionShape2D>("CollisionShape2D") == null)
+        {
+            CollisionShape2D col = new() { Name = "CollisionShape2D" };
+            col.Shape = new CircleShape2D { Radius = 16.0f };
+            AddChild(col);
+        }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-		if (Input.IsKeyPressed(Key.K)) TakeDamage(3);
-		float dist = GlobalPosition.DistanceTo(player.GlobalPosition);
-		switch (state)
-		{
-			case EnemyState.Idle:
-			case EnemyState.Patrol:
-				Velocity = Vector2.Zero;
-				if (dist < 300.0f) ChangeState(EnemyState.Chase);
-				break;
+        Polygon2D visual = GetNodeOrNull<Polygon2D>("Visual");
+        if (visual == null)
+        {
+            visual = new Polygon2D
+            {
+                Name = "Visual",
+                Polygon = new Vector2[]
+                {
+                    new(-16, -16), new(16, -12), new(20, 0), new(16, 12), new(-16, 16)
+                }
+            };
+            AddChild(visual);
+        }
+        visual.Color = BodyColor;
 
-			case EnemyState.Chase:
-				ChasePlayer();
-				break;
+        if (GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D") == null)
+        {
+            NavigationAgent2D agent = new()
+            {
+                Name = "NavigationAgent2D",
+                PathDesiredDistance = 16.0f,
+                TargetDesiredDistance = 20.0f
+            };
+            AddChild(agent);
+        }
+    }
+    public override void _PhysicsProcess(double delta)
+    {
+        if (CurrentState == EnemyState.Dead) return;
 
-			case EnemyState.Attack:
-				Velocity = Vector2.Zero;
-				if (dist >= 80.0f) ChangeState(EnemyState.Chase);
-				break;
-		}
-	}
+        if (player != null && player.IsAlive)
+        {
+            float dist = GlobalPosition.DistanceTo(player.GlobalPosition);
+            if (dist < AttackRange)
+            {
+                ChangeState(EnemyState.Attack);
+            }
+            else if (dist < DetectRange)
+            {
+                ChangeState(EnemyState.Chase);
+            }
+            else
+            {
+                ChangeState(EnemyState.Patrol);
+            }
+        }
+        else
+        {
+            ChangeState(EnemyState.Patrol);
+        }
 
-	protected void ChasePlayer()
-	{
-		
-		Vector2 dir;
-		if (UsePathfinding && navAgent != null)
-		{
-			navAgent.TargetPosition = player.GlobalPosition;
-			Vector2 nextPos = navAgent.GetNextPathPosition();
-			dir = (nextPos - GlobalPosition).Normalized();
-		}
-		else
-		{
-			dir = (player.GlobalPosition - GlobalPosition).Normalized();
-		}
+        switch (CurrentState)
+        {
+            case EnemyState.Idle:
+                Velocity = Vector2.Zero;
+                break;
 
-		Velocity = dir * Speed;
-		MoveAndSlide();
-	}
+            case EnemyState.Patrol:
+                Velocity = new Vector2(patrolDirection * (Speed * 0.5f), 0);
+                if (Mathf.Abs(GlobalPosition.X - patrolOrigin.X) > 90.0f)
+                {
+                    patrolDirection *= -1;
+                }
+                break;
+
+            case EnemyState.Chase:
+                ChasePlayer();
+                break;
+
+            case EnemyState.Attack:
+                Velocity = Vector2.Zero;
+                PerformAttack(delta);
+                break;
+        }
+
+        MoveAndSlide();
+    }
+
+    protected virtual void ChasePlayer()
+    {
+        if (player == null) return;
+
+        if (UsePathfinding && navAgent != null)
+        {
+            navAgent.TargetPosition = player.GlobalPosition;
+            Vector2 nextPoint = navAgent.GetNextPathPosition();
+            Vector2 dir = (nextPoint - GlobalPosition).Normalized();
+            Velocity = dir * Speed;
+            LookAt(nextPoint);
+        }
+        else
+        {
+            Vector2 dir = (player.GlobalPosition - GlobalPosition).Normalized();
+            Velocity = dir * Speed;
+            LookAt(player.GlobalPosition);
+        }
+    }
+
+    protected virtual void PerformAttack(double delta)
+    {
+        if (player == null || !player.IsAlive) return;
+
+        LookAt(player.GlobalPosition);
+        attackCooldown -= delta;
+
+        if (attackCooldown <= 0.0)
+        {
+            attackCooldown = AttackInterval;
+			GD.Print(this);
+            player.TakeDamage(AttackDamage);
+        }
+    }
+
+    public void TakeDamage(int amount)
+    {
+        if (CurrentState == EnemyState.Dead || amount <= 0) return;
+
+        Hp -= amount;
+        if (Hp <= 0)
+        {
+            Hp = 0;
+            Velocity = Vector2.Zero;
+            ChangeState(EnemyState.Dead);
+        }
+    }
+	
+    public void ChangeState(EnemyState newState)
+    {
+        if (CurrentState == EnemyState.Dead || CurrentState == newState) return;
+        CurrentState = newState;
+    }
 }

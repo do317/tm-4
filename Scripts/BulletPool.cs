@@ -7,7 +7,8 @@ public class BulletPool
 
     public void Initialize(Node parent, PackedScene bulletScene, int poolSize = 50)
     {
-        if (parent == null || bulletScene == null || pool.Count > 0) return;
+		pool.Clear();
+        if (parent == null || bulletScene == null) return;
 
         for (int i = 0; i < poolSize; i++)
         {
