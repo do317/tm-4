@@ -22,7 +22,6 @@ public partial class Enemy : CharacterBody2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-        EnsureComponents();
         patrolOrigin = GlobalPosition;
 		// GD.Print("Sākuma stāvoklis: ", CurrentState);
 		player = GetParent()?.GetNodeOrNull<Player>("Player");
@@ -36,9 +35,8 @@ public partial class Enemy : CharacterBody2D
         GlobalPosition = spawnPos;
         patrolOrigin = spawnPos;
     }
-
 	
-    private void EnsureComponents()
+    public void EnsureComponents(WaveManager owner)
     {
         if (GetNodeOrNull<CollisionShape2D>("CollisionShape2D") == null)
         {
@@ -47,20 +45,33 @@ public partial class Enemy : CharacterBody2D
             AddChild(col);
         }
 
-        Polygon2D visual = GetNodeOrNull<Polygon2D>("Visual");
-        if (visual == null)
+        // Polygon2D visual = GetNodeOrNull<Polygon2D>("Visual");
+        // if (visual == null)
+        // {
+        //     visual = new Polygon2D
+        //     {
+        //         Name = "Visual",
+        //         Polygon = new Vector2[]
+        //         {
+        //             new(-16, -16), new(16, -12), new(20, 0), new(16, 12), new(-16, 16)
+        //         }
+        //     };
+        //     AddChild(visual);
+        // }
+        // visual.Color = BodyColor;
+		
+
+        Sprite2D visual2 = GetNodeOrNull<Sprite2D>("Visual2");
+        if (visual2 == null)
         {
-            visual = new Polygon2D
+            visual2 = new Sprite2D
             {
-                Name = "Visual",
-                Polygon = new Vector2[]
-                {
-                    new(-16, -16), new(16, -12), new(20, 0), new(16, 12), new(-16, 16)
-                }
+                Name = "Visual2",
+				Texture = this is Shooter ? owner.textureEnemyShooter : owner.textureEnemy,
             };
-            AddChild(visual);
+			visual2.Transform = visual2.Transform.Scaled(new Vector2(0.2f,0.2f));
+            AddChild(visual2);
         }
-        visual.Color = BodyColor;
 
         if (GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D") == null)
         {

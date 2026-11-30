@@ -46,6 +46,12 @@ public partial class WaveManager : Node
     [Export] public PackedScene BulletScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Bullet.tscn");
     [Export] public int BulletPoolSize { get; set; } = 50;
 
+
+    [Export]
+    public Texture2D textureEnemy;
+    [Export]
+    public Texture2D textureEnemyShooter;
+
     public override void _Ready()
     {
 		enemyBullets.Initialize(this, BulletScene, BulletPoolSize);
@@ -55,6 +61,7 @@ public partial class WaveManager : Node
 
         CallDeferred(nameof(StartNextWave));
     }
+	
 
     public override void _Process(double delta)
     {
@@ -115,6 +122,7 @@ public partial class WaveManager : Node
 		Random rng = new Random();
 		return spawnPoints[idx % spawnPoints.Length] + new Vector2((float)(rng.NextDouble()*100)-50,(float)(rng.NextDouble()*100)-50);
 	}
+	
 
     private void StartNextWave()
     {
@@ -149,6 +157,7 @@ public partial class WaveManager : Node
 
     private void SpawnEnemy(Enemy enemy, Vector2 pos)
     {
+		enemy.EnsureComponents(this);
         GetParent().AddChild(enemy);
         enemy.Setup(player, pos);
         activeEnemies.Add(enemy);

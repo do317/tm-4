@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://du6em7giuroqn" path="res://Scenes/Player.tscn" id="2_pyk7t"]
 [ext_resource type="Script" uid="uid://d036px1dvgeuu" path="res://Scripts/WaveManager.cs" id="3_pyk7t"]
+[ext_resource type="Texture2D" uid="uid://cliicp8a2f4iw" path="res://survivor-idle_knife_0.png" id="3_x00a1"]
+[ext_resource type="Texture2D" uid="uid://bnbp3hpyd3n86" path="res://shooter.png" id="4_x00a1"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_pyk7t"]
 vertices = PackedVector2Array(516.0781, 436.07813, 733.9219, 580.5625, 61.703125, 579.96094, 383.92188, 436.07813, 733.9219, 283.92188, 516.0781, 83.921875, 57.453125, 56.117188, 383.92188, 83.921875, 1087.2109, 57.03125, 866.0781, 283.92188, 1090.6094, 580.8672, 866.0781, 580.6719)
@@ -97,6 +99,8 @@ position = Vector2(200, 360)
 
 [node name="WaveManager" type="Node" parent="." unique_id=955610722]
 script = ExtResource("3_pyk7t")
+textureEnemy = ExtResource("3_x00a1")
+textureEnemyShooter = ExtResource("4_x00a1")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1644528867]
 
