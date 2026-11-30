@@ -13,7 +13,15 @@ agent_radius = 46.08
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0g2wx"]
 size = Vector2(40, 260)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pyk7t"]
+size = Vector2(40, 260)
+
 [node name="Arena" type="Node2D" unique_id=302170409]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=962944073]
+color = Color(0.32156864, 0.4509804, 0.078431375, 1)
+polygon = PackedVector2Array(-71.99988, -48, 1608, -103.99999, 2096.0002, 991.9999, -984, 1208)
+uv = PackedVector2Array(-71.99988, -48, 1608, -103.99999, 1616, 255.99997, -223.99988, 271.99997)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=111803543]
 navigation_polygon = SubResource("NavigationPolygon_pyk7t")
@@ -35,6 +43,52 @@ position = Vector2(800, 460)
 shape = SubResource("RectangleShape2D_0g2wx")
 
 [node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Wall2" unique_id=564831429]
+color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Wall3" type="StaticBody2D" parent="NavigationRegion2D" unique_id=1868613138]
+position = Vector2(1158, 119)
+scale = Vector2(1, 5.88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall3" unique_id=884577828]
+shape = SubResource("RectangleShape2D_pyk7t")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Wall3" unique_id=455643930]
+color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Wall4" type="StaticBody2D" parent="NavigationRegion2D" unique_id=2006762162]
+position = Vector2(-12, 119)
+scale = Vector2(1, 5.88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall4" unique_id=1085533900]
+shape = SubResource("RectangleShape2D_pyk7t")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Wall4" unique_id=1067210768]
+color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Wall5" type="StaticBody2D" parent="NavigationRegion2D" unique_id=147535632]
+position = Vector2(573, -9)
+rotation = 1.5707964
+scale = Vector2(1, 5.88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall5" unique_id=1276540301]
+shape = SubResource("RectangleShape2D_pyk7t")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Wall5" unique_id=188762644]
+color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Wall6" type="StaticBody2D" parent="NavigationRegion2D" unique_id=2131759040]
+position = Vector2(539, 653)
+rotation = 1.5707964
+scale = Vector2(1, 5.88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall6" unique_id=2131685178]
+shape = SubResource("RectangleShape2D_pyk7t")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Wall6" unique_id=1451715916]
 color = Color(0.8217887, 0.82178867, 0.82178867, 1)
 polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
